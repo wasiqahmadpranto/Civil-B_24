@@ -20,6 +20,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════ TOKENS ══════════════════ */
 :root{
@@ -1112,6 +1113,96 @@ body.light-mode .wc-add-class-btn{
 .pg-cell{cursor:pointer;}
 .month-cell{cursor:pointer;}
 .full-cal-cell{cursor:pointer;}
+
+/* ══════════════════ SEMESTER FINALS (aesthetic) ══════════════════ */
+#view-finals{display:none;}
+#view-finals.visible{display:block;animation:fnFade .5s ease both;}
+@keyframes fnFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.fn{--gold:#E0C27F;--gold2:#A98643;--gold-soft:rgba(224,194,127,.14);--wine:#8B2A1C;position:relative;}
+.fn-hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 20px;margin-bottom:22px;text-align:center;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%,rgba(224,194,127,.22),transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 100%,rgba(139,92,246,.16),transparent 70%),
+    linear-gradient(160deg,#1A1810 0%,#0E1018 60%,#0B0D14 100%);
+  border:1px solid rgba(224,194,127,.28);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.fn-hero::before{content:'';position:absolute;inset:8px;border-radius:19px;border:1px dashed rgba(224,194,127,.18);pointer-events:none;}
+.fn-stars{position:absolute;inset:0;pointer-events:none;}
+.fn-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#F4E4B8;opacity:.5;animation:fnTw 3.5s ease-in-out infinite;}
+@keyframes fnTw{0%,100%{opacity:.15;transform:scale(.7);}50%{opacity:.9;transform:scale(1.3);}}
+.fn-eyebrow{position:relative;font-size:10px;font-weight:700;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;}
+.fn-eyebrow::before,.fn-eyebrow::after{content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.fn-eyebrow::after{transform:scaleX(-1);}
+.fn-title{position:relative;font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-size:clamp(38px,11vw,58px);font-weight:600;line-height:1;margin:10px 0 4px;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#FFF3CF 0%,#E0C27F 45%,#A98643 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.fn-title em{font-style:italic;font-weight:500;}
+.fn-sub{position:relative;font-size:11px;color:#9A917B;letter-spacing:.08em;}
+.fn-count{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px auto 14px;max-width:380px;}
+.fn-cell{background:rgba(255,255,255,.04);border:1px solid rgba(224,194,127,.18);border-radius:14px;padding:10px 4px 8px;backdrop-filter:blur(6px);}
+.fn-cell b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600;line-height:1;color:#F6E7BF;font-variant-numeric:tabular-nums;}
+.fn-cell span{display:block;margin-top:4px;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#8F8670;text-transform:uppercase;}
+.fn-until{position:relative;font-size:11px;color:#B8AE95;}
+.fn-until b{color:var(--gold);font-weight:700;}
+.fn-prog{position:relative;margin:16px auto 0;max-width:380px;}
+.fn-prog-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden;}
+.fn-prog-bar span{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#A98643,#F4E4B8);box-shadow:0 0 12px rgba(224,194,127,.6);transition:width 1s cubic-bezier(.2,.8,.2,1);}
+.fn-prog-txt{display:flex;justify-content:space-between;margin-top:6px;font-size:9.5px;color:#8F8670;letter-spacing:.06em;font-weight:600;}
+
+.fn-tl{position:relative;padding-left:56px;}
+.fn-tl::before{content:'';position:absolute;left:22px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(224,194,127,.0),rgba(224,194,127,.55) 8%,rgba(224,194,127,.55) 92%,rgba(224,194,127,0));}
+.fn-card{position:relative;margin-bottom:14px;border-radius:20px;padding:14px 14px 13px 16px;overflow:hidden;
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--border2);box-shadow:var(--shadow);
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .2s;}
+.fn-card.in{opacity:1;transform:none;}
+.fn-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--c),transparent 130%);}
+.fn-card::after{content:'';position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);opacity:.13;pointer-events:none;}
+.fn-card:active{transform:scale(.985);}
+.fn-node{position:absolute;left:-43px;top:22px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg),0 0 14px var(--c);}
+.fn-node::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--c);}
+.fn-card.is-next{border-color:rgba(224,194,127,.55);box-shadow:0 0 0 1px rgba(224,194,127,.25),0 12px 34px rgba(224,194,127,.14);}
+.fn-card.is-next .fn-node::after{animation:pulse 1.8s ease-in-out infinite;}
+.fn-card.is-past{opacity:.5 !important;filter:saturate(.5);}
+.fn-row{display:flex;align-items:center;gap:14px;}
+.fn-date{flex-shrink:0;width:64px;text-align:center;border-radius:16px;padding:8px 0 7px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--border2);}
+.fn-date .m{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--c);text-transform:uppercase;}
+.fn-date .d{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:700;line-height:.95;color:var(--text);margin:1px 0;}
+.fn-date .y{font-size:8.5px;color:var(--muted);letter-spacing:.14em;font-weight:600;}
+.fn-body{min-width:0;flex:1;}
+.fn-day{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fn-tent{font-size:8px;letter-spacing:.1em;padding:1px 6px;border-radius:20px;background:rgba(245,158,11,.14);color:#F59E0B;border:1px solid rgba(245,158,11,.3);}
+.fn-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:700;line-height:1.12;color:var(--text);margin:3px 0 7px;}
+.fn-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fn-code{font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);}
+.fn-left{font-size:10px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--surface3);color:var(--text2);}
+.fn-left.hot{background:linear-gradient(135deg,#D9BD7E,#A98643);color:#17130B;}
+.fn-alarm{margin-left:auto;width:32px;height:32px;border-radius:10px;border:1px solid var(--border2);background:var(--surface3);color:var(--gold);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.fn-alarm:active{background:var(--gold2);}
+.fn-gap{position:relative;margin:-2px 0 14px;display:flex;align-items:center;}
+.fn-gap span{font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--muted);background:var(--bg);padding:3px 11px;border-radius:20px;border:1px dashed var(--border2);}
+.fn-gap::before{content:'';position:absolute;left:-34px;width:24px;height:1px;background:repeating-linear-gradient(90deg,var(--gold2) 0 3px,transparent 3px 6px);}
+
+.fn-eid{position:relative;margin:4px 0 20px;border-radius:22px;padding:18px 16px;text-align:center;color:#FBE9D6;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,170,110,.28),transparent 60%),linear-gradient(135deg,#9A2F1D 0%,#6A1B12 55%,#4A120C 100%);
+  border:1px solid rgba(255,190,140,.35);box-shadow:0 14px 36px rgba(139,42,28,.35);
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);}
+.fn-eid.in{opacity:1;transform:none;}
+.fn-eid .node{position:absolute;left:-43px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;background:#8B2A1C;box-shadow:0 0 0 4px var(--bg),0 0 16px rgba(255,150,100,.7);border:2px solid #FFC59A;}
+.fn-eid svg.moon{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,214,150,.6));animation:fnFloat 5s ease-in-out infinite;}
+@keyframes fnFloat{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-4px) rotate(4deg);}}
+.fn-eid .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:700;margin-top:4px;}
+.fn-eid .r{font-size:11px;letter-spacing:.18em;color:#FFD9B3;font-weight:700;margin-top:2px;}
+.fn-eid .b{display:inline-block;margin-top:9px;font-size:9px;font-weight:800;letter-spacing:.2em;padding:3px 11px;border-radius:20px;background:rgba(0,0,0,.25);border:1px solid rgba(255,200,150,.35);color:#FFD9B3;}
+.fn-eid .s{position:absolute;color:#FFE2B8;opacity:.5;font-size:10px;animation:fnTw 3s ease-in-out infinite;}
+.fn-foot{text-align:center;font-size:10px;color:var(--muted);letter-spacing:.08em;margin:6px 0 10px;}
+.fn-foot b{color:var(--gold);}
+body.light-mode .fn-hero{background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(224,194,127,.35),transparent 70%),linear-gradient(160deg,#1A1810,#0E1018);}
+body.light-mode .fn-gap span,body.light-mode .fn-node{background:var(--bg);}
+@media(max-width:360px){.fn-name{font-size:18px;}.fn-date{width:56px;}.fn-date .d{font-size:30px;}.fn-tl{padding-left:50px;}}
+@media(prefers-reduced-motion:reduce){.fn-stars i,.fn-eid svg.moon,.fn-eid .s{animation:none;}.fn-card,.fn-eid{opacity:1;transform:none;}}
 </style>
 
 </style>
@@ -1616,6 +1707,32 @@ body.light-mode .wc-add-class-btn{
     </div>
   </div>
 
+
+  <!-- Semester Final -->
+  <div id="view-finals">
+    <div class="fn">
+      <section class="fn-hero">
+        <div class="fn-stars" id="fnStars"></div>
+        <div class="fn-eyebrow">Civil Engineering · Sec B</div>
+        <h1 class="fn-title">Semester <em>Final</em></h1>
+        <div class="fn-sub">EXAMINATION SCHEDULE · 2027</div>
+        <div class="fn-count">
+          <div class="fn-cell"><b id="fnD">--</b><span>Days</span></div>
+          <div class="fn-cell"><b id="fnH">--</b><span>Hours</span></div>
+          <div class="fn-cell"><b id="fnM">--</b><span>Mins</span></div>
+          <div class="fn-cell"><b id="fnS">--</b><span>Secs</span></div>
+        </div>
+        <div class="fn-until" id="fnUntil">until the first exam</div>
+        <div class="fn-prog">
+          <div class="fn-prog-bar"><span id="fnBar"></span></div>
+          <div class="fn-prog-txt"><span id="fnDone">0 of 5 completed</span><span>21 APR → 22 MAY</span></div>
+        </div>
+      </section>
+      <div class="fn-tl" id="fnTl"></div>
+      <div class="fn-foot">* Dates are <b>tentative</b> and may change · Tap 🔔 to set a reminder</div>
+    </div>
+  </div>
+
   <!-- Day view (opens when a date is tapped) -->
   <div id="view-day">
     <div class="day-nav">
@@ -1648,6 +1765,10 @@ body.light-mode .wc-add-class-btn{
   <button class="nav-item" id="nav-calendar" onclick="setCalView('calendar')">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
     Events
+  </button>
+  <button class="nav-item" id="nav-finals" onclick="setCalView('finals')">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg>
+    Finals
   </button>
   <button class="nav-item" id="nav-search" onclick="openSearch()">
     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -2110,13 +2231,14 @@ function setLayout(l){
 /* ═══════════════════ VIEW / NAV ═══════════════════ */
 function setCalView(v){
   calView=v;
-  ['week','month','calendar','day'].forEach(n=>{document.getElementById('view-'+n)?.classList.toggle('visible',n===v);});
+  ['week','month','calendar','day','finals'].forEach(n=>{document.getElementById('view-'+n)?.classList.toggle('visible',n===v);});
   document.getElementById('vb-week').classList.toggle('active',v==='week');
   document.getElementById('vb-month').classList.toggle('active',v==='month');
   document.getElementById('vb-calendar').classList.toggle('active',v==='calendar');
-  ['week','month','calendar','search','settings'].forEach(n=>document.getElementById('nav-'+n)?.classList.toggle('active',n===(v==='day'?(typeof dayViewFrom!=='undefined'?dayViewFrom:'month'):v)));
+  ['week','month','calendar','finals','search','settings'].forEach(n=>document.getElementById('nav-'+n)?.classList.toggle('active',n===(v==='day'?(typeof dayViewFrom!=='undefined'?dayViewFrom:'month'):v)));
   if(v==='month')renderMonth();
   if(v==='calendar')renderCalendarView();
+  if(v==='finals'){renderFinals();window.scrollTo({top:0,behavior:'smooth'});}
 }
 function navigate(dir){
   if(calView==='day'){ shiftDayView(dir); return; }
@@ -2856,6 +2978,83 @@ loadEvents();
 loadExamAlarm();
 renderHero();
 renderCompact();
+
+/* ═══════════════════ SEMESTER FINALS VIEW ═══════════════════ */
+(function(){
+  const EXAMS=[
+    {date:'2027-04-21',day:'Wednesday',name:'Numerical Methods & Computer Programming',code:'CE 2201',c:'#5B8FF9',tent:true},
+    {date:'2027-04-27',day:'Tuesday',name:'Engineering Geology & Geomorphology',code:'CE 2203',c:'#FBBF24'},
+    {date:'2027-05-03',day:'Monday',name:'Mechanics of Materials-II',code:'CE 2213',c:'#F87171'},
+    {date:'2027-05-09',day:'Sunday',name:'Mathematics-IV',code:'Math 2201',c:'#2DD4BF'},
+    {eid:true,from:'2027-05-13',to:'2027-05-21'},
+    {date:'2027-05-22',day:'Saturday',name:'Accounting & Economics / Principles of Management',code:'Hum 2201',c:'#F472B6'},
+  ];
+  const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const toD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+  const dayDiff=(a,b)=>Math.round((b-a)/864e5);
+  const pad=n=>String(n).padStart(2,'0');
+  const real=EXAMS.filter(e=>!e.eid);
+  let built=false;
+
+  function build(){
+    const st=document.getElementById('fnStars');
+    if(st&&!st.children.length){for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3.5)+'s';s.style.transform='scale('+(0.6+Math.random())+')';st.appendChild(s);}}
+    const tl=document.getElementById('fnTl');
+    let prev=null,html='',nextIdx=-1;
+    const today=new Date();today.setHours(0,0,0,0);
+    real.forEach((e,i)=>{if(nextIdx<0&&toD(e.date)>=today)nextIdx=i;});
+    let ri=0;
+    EXAMS.forEach(e=>{
+      if(e.eid){
+        const gap=dayDiff(toD(real[3].date),toD(real[4].date));
+        html+=`<div class="fn-eid"><span class="node"></span>
+          <span class="s" style="left:12%;top:18%">✦</span><span class="s" style="right:14%;top:26%;animation-delay:.8s">✦</span><span class="s" style="left:22%;bottom:16%;animation-delay:1.6s">✧</span><span class="s" style="right:24%;bottom:14%;animation-delay:2.2s">✦</span>
+          <svg class="moon" viewBox="0 0 48 48"><defs><linearGradient id="fnMg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#E0A24F"/></linearGradient></defs><path d="M30 5a19 19 0 1 0 13 32A16 16 0 0 1 30 5z" fill="url(#fnMg)"/><path d="M38 9l1.2 3.2 3.2 1.2-3.2 1.2L38 18l-1.2-3.4-3.2-1.2 3.2-1.2z" fill="#FFF3CF"/></svg>
+          <div class="t">Eid-ul-Adha</div><div class="r">13 – 21 MAY</div><div class="b">TENTATIVE · ${gap} DAYS BREAK</div></div>`;
+        return;
+      }
+      const d=toD(e.date);
+      if(prev){const g=dayDiff(prev,d);html+=`<div class="fn-gap"><span>${g} day${g>1?'s':''} to prepare</span></div>`;}
+      const idx=ri++;
+      const left=dayDiff(today,d);
+      const past=left<0,isNext=idx===nextIdx;
+      const lbl=past?'Done ✓':left===0?'TODAY':left===1?'Tomorrow':left+' days left';
+      html+=`<article class="fn-card${isNext?' is-next':''}${past?' is-past':''}" style="--c:${e.c}">
+        <span class="fn-node"></span>
+        <div class="fn-row">
+          <div class="fn-date"><div class="m">${MON[d.getMonth()]}</div><div class="d">${pad(d.getDate())}</div><div class="y">${d.getFullYear()}</div></div>
+          <div class="fn-body">
+            <div class="fn-day">${e.day}${e.tent?'<span class="fn-tent">TENTATIVE*</span>':''}</div>
+            <div class="fn-name">${e.name}</div>
+            <div class="fn-meta"><span class="fn-code">${e.code}</span><span class="fn-left${isNext||left===0?' hot':''}">${isNext&&!past&&left>0?'Next · ':''}${lbl}</span>
+              <button class="fn-alarm" aria-label="Set reminder" onclick="openExamAlarmModal('${e.date}','Final: ${e.code}')">🔔</button></div>
+          </div>
+        </div>
+      </article>`;
+      prev=d;
+    });
+    tl.innerHTML=html;
+    const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){setTimeout(()=>x.target.classList.add('in'),60);io.unobserve(x.target);}}),{threshold:.12}):null;
+    tl.querySelectorAll('.fn-card,.fn-eid').forEach((el,i)=>{if(io){el.style.transitionDelay=(i%3)*70+'ms';io.observe(el);}else el.classList.add('in');});
+    const done=real.filter(e=>toD(e.date)<today).length;
+    document.getElementById('fnDone').textContent=done+' of '+real.length+' completed';
+    requestAnimationFrame(()=>setTimeout(()=>{document.getElementById('fnBar').style.width=Math.max(4,done/real.length*100)+'%';},200));
+    built=true;
+  }
+  function tick(){
+    const now=new Date();
+    const up=real.find(e=>toD(e.date)>now);
+    const wrap=document.getElementById('fnD');if(!wrap)return;
+    if(!up){['fnD','fnH','fnM','fnS'].forEach(i=>document.getElementById(i).textContent='00');document.getElementById('fnUntil').textContent='All exams completed 🎉';return;}
+    let ms=toD(up.date)-now;
+    const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const s=Math.floor(ms/1e3);
+    document.getElementById('fnD').textContent=d;document.getElementById('fnH').textContent=pad(h);document.getElementById('fnM').textContent=pad(m);document.getElementById('fnS').textContent=pad(s);
+    document.getElementById('fnUntil').innerHTML='until <b>'+up.code+'</b> · '+up.name.split(' & ')[0].split(' / ')[0];
+  }
+  window.renderFinals=function(){if(!built)build();tick();};
+  setInterval(()=>{if(document.getElementById('view-finals')?.classList.contains('visible'))tick();},1000);
+})();
+
 setCalView('week');
 loadSettings();
 
