@@ -1811,15 +1811,15 @@ const DEFAULT_COURSES={
 const DEFAULT_SCHEDULE=[
   {id:'s1',day:'Saturday',period:2,course:'Math 2201',teachers:'MNS',room:'2302',span:1},
   {id:'s2',day:'Saturday',period:3,course:'Hum 2201',teachers:'KF',room:'2302',span:1},
-  {id:'s3',day:'Saturday',period:4,course:'CE 2202',teachers:'ST/SRP/ASD',room:'2302',span:3},
-  {id:'s4',day:'Saturday',period:7,course:'CE 2213',teachers:'MZI',room:'2302',span:1},
-  {id:'s5',day:'Sunday',period:1,course:'CE 2214',teachers:'MRA',room:'2302',span:3},
-  {id:'s6',day:'Sunday',period:4,course:'CE 2201',teachers:'MRI',room:'2302',span:1},
+  {id:'s3',day:'Saturday',period:4,course:'CE 2252',teachers:'MNB/MAW/SH',room:'2302',span:3},
+  {id:'s4',day:'Sunday',period:1,course:'CE 2214',teachers:'MRA',room:'2201',span:3},
+  {id:'s5',day:'Sunday',period:4,course:'CE 2201',teachers:'MRI',room:'2302',span:1},
+  {id:'s6',day:'Sunday',period:5,course:'CE 2213',teachers:'MZI',room:'2302',span:1},
   {id:'s7',day:'Sunday',period:6,course:'CE 2203',teachers:'KZ(1)',room:'2302',span:1},
-  {id:'s8',day:'Monday',period:1,course:'CE 2252',teachers:'MNB/MAW/SH',room:'2302',span:3},
-  {id:'s9',day:'Monday',period:4,course:'Math 2201',teachers:'MAH',room:'2302',span:1},
-  {id:'s10',day:'Monday',period:5,course:'CE 2213',teachers:'MZI',room:'2302',span:1},
-  {id:'s11',day:'Monday',period:6,course:'CE 2201',teachers:'MRI',room:'2302',span:1},
+  {id:'s8',day:'Monday',period:4,course:'Math 2201',teachers:'MAH',room:'2302',span:1},
+  {id:'s9',day:'Monday',period:5,course:'CE 2213',teachers:'MZI',room:'2302',span:1},
+  {id:'s10',day:'Monday',period:6,course:'CE 2201',teachers:'MRI',room:'2302',span:1},
+  {id:'s11',day:'Monday',period:7,course:'CE 2202',teachers:'ST/SRP/ASD',room:'2302',span:3},
   {id:'s12',day:'Tuesday',period:4,course:'Hum 2201',teachers:'MMP',room:'2302',span:1},
   {id:'s13',day:'Tuesday',period:5,course:'CE 2213',teachers:'MKZ',room:'2302',span:1},
   {id:'s14',day:'Tuesday',period:6,course:'CE 2201',teachers:'ST',room:'2302',span:1},
@@ -1833,6 +1833,11 @@ let SCHEDULE = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
 
 function loadRoutineData(){
   try{
+    // Routine revision 12-12-2026 (2024 series, Section B): drop older saved routine once
+    if(localStorage.getItem('ce_routine_rev')!=='2026-12-12'){
+      localStorage.removeItem('ce_custom_schedule_v1');
+      localStorage.setItem('ce_routine_rev','2026-12-12');
+    }
     const savedSched = localStorage.getItem('ce_custom_schedule_v1');
     const savedCourses = localStorage.getItem('ce_custom_courses_v1');
     if(savedCourses) COURSES = {...DEFAULT_COURSES, ...JSON.parse(savedCourses)};
